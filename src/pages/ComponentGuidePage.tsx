@@ -30,6 +30,7 @@ import {
   DocumentTypeBadge,
 } from '../components/common/StatusBadge';
 import { Tabs } from '../components/common/Tabs';
+import { useLayoutSearch } from '../hooks/useLayoutSearch';
 import { useToast } from '../hooks/useToast';
 
 type GuideCategory =
@@ -39,10 +40,6 @@ type GuideCategory =
   | 'TOAST_ALERT'
   | 'FORM'
   | 'STATUS_CARD';
-
-interface ComponentGuidePageProps {
-  searchQuery?: string;
-}
 
 const CATEGORY_TABS: Array<{ value: GuideCategory; label: string }> = [
   { value: 'ALL', label: 'Semua' },
@@ -97,10 +94,9 @@ function CodeReference({ title, code }: { title: string; code: string }) {
   );
 }
 
-export function ComponentGuidePage({
-  searchQuery = '',
-}: ComponentGuidePageProps) {
+export function ComponentGuidePage() {
   const { showToast, clearToasts } = useToast();
+  const { searchQuery } = useLayoutSearch();
 
   const [category, setCategory] = useState<GuideCategory>('ALL');
   const [isSimulatingLoad, setIsSimulatingLoad] = useState(false);

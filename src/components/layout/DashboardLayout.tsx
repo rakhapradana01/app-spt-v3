@@ -1,45 +1,40 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import { Outlet } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import { useDashboardSummaryQuery } from '../../hooks/useDashboardQueries';
+import type { LayoutOutletContext } from '../../hooks/useLayoutSearch';
 import { Sidebar } from './Sidebar';
 import { TopHeader } from './TopHeader';
 
-interface DashboardLayoutProps {
-  activeNavId: string;
-  onSelectNav: (id: string) => void;
-  searchQuery: string;
-  onSearchChange: (value: string) => void;
-  pendingApprovalCount?: number;
-  children: ReactNode;
-}
-
-export function DashboardLayout({
-  activeNavId,
-  onSelectNav,
-  searchQuery,
-  onSearchChange,
-  pendingApprovalCount,
-  children,
-}: DashboardLayoutProps) {
+export function DashboardLayout() {
+  const { role } = useAuth();
+  const { data: summary } = useDashboardSummaryQuery(role);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const outletContext: LayoutOutletContext = {
+    searchQuery,
+    setSearchQuery,
+  };
 
   return (
     <div className="espt-shell">
       <Sidebar
-        activeNavId={activeNavId}
-        onSelectNav={onSelectNav}
         isMobileOpen={isMobileOpen}
         onCloseMobile={() => setIsMobileOpen(false)}
-        pendingApprovalCount={pendingApprovalCount}
+        pendingApprovalCount={summary?.pendingApprovals}
       />
 
       <div className="espt-main-wrapper">
         <TopHeader
           searchQuery={searchQuery}
-          onSearchChange={onSearchChange}
+          onSearchChange={setSearchQuery}
           onOpenMobileMenu={() => setIsMobileOpen(true)}
         />
 
-        <main className="espt-main-content">{children}</main>
+        <main className="espt-main-content">
+          <Outlet context={outletContext} />
+        </main>
       </div>
     </div>
   );

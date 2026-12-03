@@ -83,6 +83,7 @@ export interface NotificationItemDto {
 export interface NavMenuItem {
   id: string;
   label: string;
+  path: string;
   iconKey:
     | 'dashboard'
     | 'spt'

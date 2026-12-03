@@ -183,6 +183,7 @@ select {
   font-size: 0.89rem;
   font-weight: 500;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.16s ease,
@@ -572,6 +573,7 @@ select {
   border-radius: 10px;
   padding: 8px 10px;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition:
     border-color 0.15s ease,
@@ -1355,6 +1357,18 @@ select {
 .espt-doc-cell__title {
   font-size: 0.78rem;
   color: var(--espt-text-muted);
+}
+
+.espt-doc-cell__spt {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--espt-navy-soft);
+  color: var(--espt-navy);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .espt-emp-cell {
@@ -2356,6 +2370,87 @@ select {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.78rem;
   line-height: 1.5;
+}
+
+/* Nota Dinas Page & Table */
+.espt-table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.espt-nd-tabs-bar {
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.espt-participant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--espt-surface-soft);
+  border: 1px solid var(--espt-border);
+  color: var(--espt-navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.espt-table-footer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--espt-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.espt-table-footer__info {
+  font-size: 0.78rem;
+  color: var(--espt-text-muted);
+}
+
+.espt-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.espt-pagination__page {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--espt-navy);
+  padding: 0 4px;
+}
+
+.espt-detail-notes {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--espt-surface-soft);
+  border: 1px solid var(--espt-border-subtle);
+}
+
+.espt-detail-notes span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--espt-text-subtle);
+  margin-bottom: 4px;
+}
+
+.espt-detail-notes p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--espt-text);
+  line-height: 1.45;
 }
 
 /* Responsive Breakpoints */

@@ -11,14 +11,13 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 import { ROLE_LABELS } from '../../config/rbac';
 import { SIDEBAR_NAV_ITEMS } from '../../data/navigation.mock';
 import { useAuth } from '../../hooks/useAuth';
 import type { NavMenuItem } from '../../types/dashboard.types';
 
 interface SidebarProps {
-  activeNavId: string;
-  onSelectNav: (id: string) => void;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
   pendingApprovalCount?: number;
@@ -37,8 +36,6 @@ const NAV_ICONS: Record<NavMenuItem['iconKey'], typeof LayoutDashboard> = {
 };
 
 export function Sidebar({
-  activeNavId,
-  onSelectNav,
   isMobileOpen,
   onCloseMobile,
   pendingApprovalCount,
@@ -57,7 +54,6 @@ export function Sidebar({
 
   const renderNavItem = (item: NavMenuItem) => {
     const Icon = NAV_ICONS[item.iconKey];
-    const isActive = item.id === activeNavId;
     const badge =
       item.id === 'approval'
         ? pendingApprovalCount ?? item.badgeCount
@@ -65,27 +61,28 @@ export function Sidebar({
 
     return (
       <li key={item.id}>
-        <button
-          type="button"
-          onClick={() => {
-            onSelectNav(item.id);
-            onCloseMobile();
-          }}
-          className={`espt-nav-item ${
-            isActive ? 'espt-nav-item--active' : ''
-          }`}
-          aria-current={isActive ? 'page' : undefined}
+        <NavLink
+          to={item.path}
+          end={item.path === '/'}
+          onClick={onCloseMobile}
+          className={({ isActive }) =>
+            `espt-nav-item ${isActive ? 'espt-nav-item--active' : ''}`
+          }
         >
-          <Icon
-            size={18}
-            strokeWidth={isActive ? 2.2 : 1.85}
-            className="espt-nav-item__icon"
-          />
-          <span className="espt-nav-item__label">{item.label}</span>
-          {typeof badge === 'number' && badge > 0 && (
-            <span className="espt-nav-item__badge">{badge}</span>
+          {({ isActive }) => (
+            <>
+              <Icon
+                size={18}
+                strokeWidth={isActive ? 2.2 : 1.85}
+                className="espt-nav-item__icon"
+              />
+              <span className="espt-nav-item__label">{item.label}</span>
+              {typeof badge === 'number' && badge > 0 && (
+                <span className="espt-nav-item__badge">{badge}</span>
+              )}
+            </>
           )}
-        </button>
+        </NavLink>
       </li>
     );
   };
