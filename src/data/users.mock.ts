@@ -44,4 +44,4 @@ export const MOCK_USERS: Record<UserRole, AuthUser> = {
   },
 };
 
-export const DEFAULT_USER_ROLE: UserRole = UserRole.KEPALA_BADAN;
+export const DEFAULT_USER_ROLE: UserRole = UserRole.ADMIN_BPKAD;
